@@ -197,7 +197,7 @@ public class Plugin : BaseUnityPlugin
         
         foreach (var detail in Resources.FindObjectsOfTypeAll<MapDetails>()) //if anything is missed or loaded some other method somehow
         {
-            if (PreloadedMaps.Contains(detail.PrefabName)) continue;
+            if (detail.PrefabName?.StartsWith("cm.", System.StringComparison.Ordinal) == true || PreloadedMaps.Contains(detail.PrefabName)) continue;
             var mapPrefab = Resources.FindObjectsOfTypeAll<GameObject>().FirstOrDefault(x => x.name == detail.PrefabName);
             
             if (mapPrefab == null)
